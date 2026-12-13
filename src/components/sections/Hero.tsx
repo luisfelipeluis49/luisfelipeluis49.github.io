@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight, FileText, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { profile } from "@/data/profile";
@@ -9,87 +10,141 @@ export function Hero() {
   const { locale } = usePreferences();
 
   return (
-    <section className="px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16">
-      {/* Top metadata row */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule)] pb-4 font-mono text-xs text-[var(--ink-muted)]">
-        <span className="tracking-wider text-[var(--ink)]">{uiCopy.hero.kicker[locale]}</span>
+    <section className="px-5 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-10">
+      {/* Monumental Broadsheet Newspaper Nameplate */}
+      <div className="border-y-2 border-[var(--rule-strong)] py-4 sm:py-6">
+        <div className="grid items-center gap-4 md:grid-cols-12">
+          {/* Left newspaper ear box */}
+          <div className="hidden border border-[var(--rule)] bg-[var(--surface)] p-2.5 font-mono text-[10px] leading-relaxed text-[var(--ink-muted)] md:col-span-3 md:block">
+            <p className="font-semibold text-[var(--ink)]">VOL. V · SÃO PAULO</p>
+            <p>
+              {profile.location[locale]} ({profile.timezone})
+            </p>
+          </div>
+
+          {/* Center Masthead */}
+          <div className="text-center md:col-span-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--ink-muted)]">
+              {uiCopy.hero.kicker[locale]}
+            </p>
+            <p className="mt-1 font-serif text-4xl font-semibold uppercase tracking-tight text-[var(--ink)] sm:text-5xl md:text-6xl">
+              {profile.name}
+            </p>
+          </div>
+
+          {/* Right newspaper ear box */}
+          <div className="hidden border border-[var(--rule)] bg-[var(--surface)] p-2.5 text-right font-mono text-[10px] leading-relaxed text-[var(--ink-muted)] md:col-span-3 md:block">
+            <p className="font-semibold text-[var(--accent)]">21M+ USERS SERVED</p>
+            <p>5+ YRS · REMOTE GLOBAL</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Dateline Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule-strong)] py-2 font-mono text-[11px] text-[var(--ink-muted)]">
+        <span>{uiCopy.masthead.edition[locale]}</span>
         <span className="inline-flex items-center gap-1.5">
-          <MapPin className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+          <MapPin className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
           <span>
-            {profile.location[locale]} ({profile.timezone})
+            {profile.location[locale]} · {profile.timezone}
           </span>
         </span>
       </div>
 
-      {/* Editorial headline */}
-      <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
-          <h1 className="font-serif text-4xl font-medium leading-[1.08] tracking-tight text-[var(--ink)] sm:text-5xl md:text-6xl">
+      {/* Broadsheet Front-Page 2-Column Spread */}
+      <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
+        {/* Left Lead Story Column */}
+        <div className="lg:col-span-7">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
+            {locale === "en" ? "FRONT PAGE // LEAD DISPATCH" : "PRIMEIRA PÁGINA // MANCHETE"}
+          </p>
+          <h1 className="mt-2 font-serif text-3xl font-medium leading-[1.08] tracking-tight text-[var(--ink)] sm:text-4xl md:text-5xl">
             {profile.headline[locale]}
           </h1>
-        </div>
-        <div className="lg:col-span-4">
-          <p className="text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+
+          <p className="newspaper-dropcap mt-5 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
             {profile.bio[locale]}
           </p>
+
+          {/* Primary CTAs */}
+          <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-[var(--rule)] pt-6">
+            <a
+              href="#featured"
+              className="inline-flex items-center gap-2 border border-[var(--rule-strong)] bg-[var(--ink)] px-4 py-2.5 font-mono text-xs font-medium tracking-wide text-[var(--bg)] transition-opacity hover:opacity-90"
+            >
+              <span>{uiCopy.hero.viewWork[locale]}</span>
+              <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+
+            <a
+              href={profile.links.cv}
+              download
+              className="inline-flex items-center gap-2 border border-[var(--rule-strong)] bg-[var(--surface)] px-4 py-2.5 font-mono text-xs font-medium tracking-wide text-[var(--ink)] transition-colors hover:bg-[var(--subtle)]"
+            >
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{uiCopy.hero.downloadCv[locale]}</span>
+            </a>
+
+            <a
+              href={profile.links.mailto}
+              className="inline-flex items-center gap-1.5 border border-[var(--rule)] bg-[var(--surface)] px-3 py-2.5 font-mono text-xs text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--accent)]"
+            >
+              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{uiCopy.hero.email[locale]}</span>
+            </a>
+
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border border-[var(--rule)] bg-[var(--surface)] px-3 py-2.5 font-mono text-xs text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--accent)]"
+            >
+              <Github className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>GitHub</span>
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </a>
+
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border border-[var(--rule)] bg-[var(--surface)] px-3 py-2.5 font-mono text-xs text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--accent)]"
+            >
+              <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>LinkedIn</span>
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </a>
+          </div>
         </div>
+
+        {/* Right Lead Newspaper Plate Column */}
+        <figure className="lg:col-span-5 lg:border-l lg:border-[var(--rule)] lg:pl-8">
+          <div className="newspaper-plate">
+            <Image
+              src="/images/hero-editorial.jpg"
+              alt={
+                locale === "en"
+                  ? "Editorial engraving of distributed systems architecture and São Paulo skyline"
+                  : "Gravura editorial de arquitetura de sistemas distribuídos e horizonte de São Paulo"
+              }
+              width={1280}
+              height={720}
+              priority
+              className="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+          <figcaption className="mt-2.5 border-b border-[var(--rule)] pb-2.5 font-mono text-[11px] leading-snug text-[var(--ink-muted)]">
+            <span className="font-semibold text-[var(--ink)]">FIG. 00 — </span>
+            {locale === "en"
+              ? "Production microservices, compiled Rust/Go binaries, and AI-first engineering workflows."
+              : "Microsserviços em produção, binários compilados em Rust/Go e fluxos de engenharia AI-first."}
+          </figcaption>
+        </figure>
       </div>
 
-      {/* Primary CTAs */}
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <a
-          href="#featured"
-          className="inline-flex items-center gap-2 border border-[var(--rule-strong)] bg-[var(--ink)] px-4 py-2.5 font-mono text-xs font-medium tracking-wide text-[var(--bg)] transition-opacity hover:opacity-90"
-        >
-          <span>{uiCopy.hero.viewWork[locale]}</span>
-          <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
-
-        <a
-          href={profile.links.cv}
-          download
-          className="inline-flex items-center gap-2 border border-[var(--rule-strong)] bg-[var(--surface)] px-4 py-2.5 font-mono text-xs font-medium tracking-wide text-[var(--ink)] transition-colors hover:bg-[var(--subtle)]"
-        >
-          <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{uiCopy.hero.downloadCv[locale]}</span>
-        </a>
-
-        <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
-          <a
-            href={profile.links.mailto}
-            className="inline-flex items-center gap-1.5 border border-[var(--rule)] bg-[var(--surface)] px-3 py-2 font-mono text-xs text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--accent)]"
-          >
-            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{uiCopy.hero.email[locale]}</span>
-          </a>
-
-          <a
-            href={profile.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 border border-[var(--rule)] bg-[var(--surface)] px-3 py-2 font-mono text-xs text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--accent)]"
-          >
-            <Github className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>GitHub</span>
-            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-          </a>
-
-          <a
-            href={profile.links.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 border border-[var(--rule)] bg-[var(--surface)] px-3 py-2 font-mono text-xs text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--accent)]"
-          >
-            <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>LinkedIn</span>
-            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-
-      {/* Compact Verified Impact Strip (TUI + Broadsheet ledger style) */}
-      <div className="mt-12 border border-[var(--rule)] bg-[var(--surface)]">
-        <div className="flex items-center justify-between border-b border-[var(--rule)] bg-[var(--subtle)]/70 px-4 py-2 font-mono text-[11px] text-[var(--ink-muted)]">
+      {/* Compact Verified Impact Strip (Wire-Service Ledger) */}
+      <div className="mt-12 border border-[var(--rule-strong)] bg-[var(--surface)]">
+        <div className="flex items-center justify-between border-b border-[var(--rule-strong)] bg-[var(--subtle)] px-4 py-2 font-mono text-[11px] text-[var(--ink)]">
           <span>┌─ {uiCopy.hero.impactHeading[locale]}</span>
           <span className="hidden sm:inline">[4 VERIFIED METRICS]</span>
         </div>

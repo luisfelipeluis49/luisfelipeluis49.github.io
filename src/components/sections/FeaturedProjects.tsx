@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
@@ -21,15 +22,16 @@ export function FeaturedProjects() {
         subtitle={copy.subtitle[locale]}
       />
 
-      <div className="grid gap-6 md:grid-cols-2">
+      {/* Broadsheet 2-column grid with crisp newspaper borders */}
+      <div className="grid gap-px border border-[var(--rule-strong)] bg-[var(--rule)] md:grid-cols-2">
         {featuredProjects.map((project) => (
           <article
             key={project.slug}
-            className="group flex flex-col justify-between border border-[var(--rule)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--rule-strong)]"
+            className="group flex flex-col justify-between bg-[var(--surface)] p-6 transition-colors hover:bg-[var(--bg)]"
           >
             <div>
               {/* Top index + category */}
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-3">
                 <span className="font-mono text-xs text-[var(--ink-muted)]">
                   CASE // {project.index}
                 </span>
@@ -39,6 +41,28 @@ export function FeaturedProjects() {
                   isPrototype={project.isPrototype}
                 />
               </div>
+
+              {/* Newspaper ink-plate image */}
+              {project.image ? (
+                <figure className="mt-4">
+                  <Link href={`/projects/${project.slug}`} className="block">
+                    <div className="newspaper-plate overflow-hidden">
+                      <Image
+                        src={project.image}
+                        alt={project.imageCaption ? project.imageCaption[locale] : project.title}
+                        width={1280}
+                        height={720}
+                        className="aspect-[16/9] w-full object-cover"
+                      />
+                    </div>
+                  </Link>
+                  {project.imageCaption ? (
+                    <figcaption className="mt-1.5 font-mono text-[10px] text-[var(--ink-muted)]">
+                      {project.imageCaption[locale]}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              ) : null}
 
               {/* Title + subtitle */}
               <h3 className="mt-4 font-serif text-2xl font-medium tracking-tight text-[var(--ink)] transition-transform duration-150 group-hover:translate-x-0.5 sm:text-3xl">
@@ -55,7 +79,7 @@ export function FeaturedProjects() {
 
               {/* Verified highlight metric */}
               {project.highlightMetric ? (
-                <div className="mt-4 border-l-2 border-[var(--accent)] bg-[var(--subtle)]/70 px-3 py-1.5 font-mono text-xs text-[var(--ink)]">
+                <div className="mt-4 border-l-2 border-[var(--accent)] bg-[var(--subtle)] px-3 py-1.5 font-mono text-xs text-[var(--ink)]">
                   {project.highlightMetric[locale]}
                 </div>
               ) : null}
@@ -65,7 +89,7 @@ export function FeaturedProjects() {
               </p>
             </div>
 
-            <div className="mt-6 pt-5 border-t border-[var(--rule)]">
+            <div className="mt-6 border-t border-[var(--rule)] pt-5">
               {/* Stack tags */}
               <ul className="flex flex-wrap gap-1.5" aria-label="Technology stack">
                 {project.stack.slice(0, 6).map((tech) => (

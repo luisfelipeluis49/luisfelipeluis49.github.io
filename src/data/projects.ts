@@ -39,6 +39,11 @@ export const projects: ProjectItem[] = [
     ],
     url: "https://moien.com",
     urlType: "live",
+    image: "/images/project-moien.jpg",
+    imageCaption: {
+      en: "PLATE 01 — European residential rental architecture & Capacitor mobile CSR shell",
+      pt: "PRANCHA 01 — Arquitetura residencial europeia e shell mobile CSR em Capacitor",
+    },
     caseStudy: caseStudies.moien,
   },
   {
@@ -77,6 +82,11 @@ export const projects: ProjectItem[] = [
     ],
     url: "https://github.com/luisfelipeluis49/actaz",
     urlType: "repo",
+    image: "/images/project-actaz.jpg",
+    imageCaption: {
+      en: "PLATE 02 — Single-binary Rust/Go legal ERP, multi-tenant PostgreSQL & pgvector RAG",
+      pt: "PRANCHA 02 — ERP jurídico em binário único Rust/Go, PostgreSQL multi-tenant e RAG",
+    },
     caseStudy: caseStudies.actaz,
   },
   {
@@ -106,6 +116,11 @@ export const projects: ProjectItem[] = [
     stack: ["TypeScript", "Deno", "Real-Time Speech AI", "Language Intelligence", "Privacy by Design"],
     url: "https://ignis.ignistalks.deno.net/",
     urlType: "live",
+    image: "/images/project-ignis.jpg",
+    imageCaption: {
+      en: "PLATE 03 — Sub-second acoustic language cues across global distributed calls",
+      pt: "PRANCHA 03 — Sugestões linguísticas em ~1s em chamadas globais distribuídas",
+    },
     caseStudy: caseStudies.ignis,
   },
   {
@@ -144,6 +159,11 @@ export const projects: ProjectItem[] = [
     ],
     url: "https://github.com/luisfelipeluis49/lambda-pdf",
     urlType: "repo",
+    image: "/images/project-lambda-pdf.jpg",
+    imageCaption: {
+      en: "PLATE 04 — Rust + Skia compiled to inline WASM for serverless AWS Lambda",
+      pt: "PRANCHA 04 — Rust + Skia compilados em WASM inline para AWS Lambda serverless",
+    },
     caseStudy: caseStudies["lambda-pdf"],
   },
   {

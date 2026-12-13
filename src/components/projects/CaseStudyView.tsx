@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
@@ -58,7 +59,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
         </p>
 
         {/* TUI-style spec ledger */}
-        <div className="mt-8 grid divide-y divide-[var(--rule)] border border-[var(--rule)] bg-[var(--surface)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="mt-8 grid divide-y divide-[var(--rule)] border border-[var(--rule-strong)] bg-[var(--surface)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <div className="p-4">
             <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
               {copy.roleLabel[locale]}
@@ -98,6 +99,27 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
             </div>
           </div>
         </div>
+
+        {/* Newspaper editorial plate */}
+        {project.image ? (
+          <figure className="mt-8">
+            <div className="newspaper-plate">
+              <Image
+                src={project.image}
+                alt={project.imageCaption ? project.imageCaption[locale] : project.title}
+                width={1280}
+                height={720}
+                priority
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </div>
+            {project.imageCaption ? (
+              <figcaption className="mt-2 font-mono text-[11px] text-[var(--ink-muted)]">
+                {project.imageCaption[locale]}
+              </figcaption>
+            ) : null}
+          </figure>
+        ) : null}
       </header>
 
       {/* Case Study Body */}

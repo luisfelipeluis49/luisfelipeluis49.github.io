@@ -1,39 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f6f3ec;
-  --surface: #fcfbf7;
-  --subtle: #ede9df;
-  --ink: #121210;
-  --ink-muted: #52504a;
-  --rule: #d6d1c4;
-  --rule-strong: #1c1b18;
+  --bg: #efe9dc;
+  --surface: #f6f1e6;
+  --subtle: #e4dcc9;
+  --ink: #141311;
+  --ink-muted: #4b473f;
+  --rule: #c5bba4;
+  --rule-strong: #141311;
   --accent: #1e40af;
-  --accent-soft: #e0e7ff;
-  --proto-bg: #fef3c7;
-  --proto-ink: #92400e;
-  --proto-border: #d97706;
-  --award-bg: #e7f3ec;
+  --accent-soft: #dbeafe;
+  --proto-bg: #f4e4bc;
+  --proto-ink: #78350f;
+  --proto-border: #b45309;
+  --award-bg: #dde8dc;
   --award-ink: #14532d;
-  --award-border: #86efac;
+  --award-border: #4d7c59;
 }
 
 .dark {
-  --bg: #0c0d0f;
-  --surface: #131519;
-  --subtle: #1a1d23;
-  --ink: #f2efe9;
-  --ink-muted: #a3a098;
-  --rule: #262932;
-  --rule-strong: #e6e2d8;
+  --bg: #12110f;
+  --surface: #181714;
+  --subtle: #211f1b;
+  --ink: #ede7d9;
+  --ink-muted: #a69f91;
+  --rule: #343028;
+  --rule-strong: #e3dccb;
   --accent: #60a5fa;
   --accent-soft: #172554;
-  --proto-bg: #292011;
+  --proto-bg: #2a2112;
   --proto-ink: #fcd34d;
   --proto-border: #b45309;
-  --award-bg: #0f2419;
+  --award-bg: #122419;
   --award-ink: #86efac;
-  --award-border: #166534;
+  --award-border: #22543d;
 }
 
 @theme inline {
@@ -55,20 +55,63 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  position: relative;
 }
 
-/* Subtle archival dot-grid in outer margins on wide viewports */
+/* Subtle paper-fiber grain overlay for authentic newsprint texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Broadsheet outer column rails */
 .editorial-rail {
   border-left: 1px solid var(--rule);
   border-right: 1px solid var(--rule);
   background-color: var(--bg);
 }
 
-/* Broadsheet double-rule divider */
+/* Classic broadsheet double-rule divider */
 .journal-rule {
   border-top: 2px solid var(--rule-strong);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-strong);
   height: 5px;
+}
+
+/* Framed newspaper ink plate */
+.newspaper-plate {
+  border: 1px solid var(--rule-strong);
+  background-color: var(--surface);
+  padding: 5px;
+}
+
+.newspaper-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: contrast(1.04) saturate(0.9);
+  transition: filter 200ms ease, transform 250ms ease;
+}
+
+.group:hover .newspaper-plate img {
+  filter: contrast(1.08) saturate(1);
+}
+
+/* Editorial drop cap for lead newspaper article */
+.newspaper-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.35rem;
+  line-height: 0.85;
+  padding-right: 0.5rem;
+  padding-top: 0.15rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 /* Crisp keyboard focus outlines */

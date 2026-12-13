@@ -47,6 +47,8 @@ export interface ProjectItem {
   stack: string[];
   url: string;
   urlType: "live" | "repo";
+  image?: string;
+  imageCaption?: LocalizedText;
   caseStudy?: CaseStudyDetail;
 }
 
