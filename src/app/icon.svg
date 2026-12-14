@@ -1,16 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#141311" />
-  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#EFE9DC" stroke-width="1.5" />
-  <text
-    x="32"
-    y="42"
-    text-anchor="middle"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-size="28"
-    font-weight="600"
-    letter-spacing="-1"
-    fill="#EFE9DC"
-  >
-    LS
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    
+    <pattern id="paper" width="128" height="128" patternUnits="userSpaceOnUse">
+      <rect width="128" height="128" fill="#F2EDE1" />
+      <path d="M12,24 Q14,25 16,23 M48,72 Q49,74 51,72 M85,38 Q87,37 89,40 M28,88 Q29,86 31,89 M74,18 Q75,20 77,18 M94,82 Q95,84 96,82 M8,58 Q9,59 11,57 M64,52 Q65,51 67,53" stroke="#D6CEBE" stroke-width="0.7" fill="none" stroke-linecap="round" opacity="0.55" />
+    </pattern>
+
+    
+    <pattern id="screen-halftone" width="3.5" height="3.5" patternUnits="userSpaceOnUse">
+      <circle cx="1.75" cy="1.75" r="0.8" fill="#1C1C1C" opacity="0.22" />
+    </pattern>
+  </defs>
+
+  
+  <rect width="512" height="512" fill="url(#paper)" />
+
+  
+  <g id="retro-tui-crt">
+    
+    <path d="M116,412 C116,412 118,426 132,428 L380,428 C394,426 396,412 396,412 L372,406 H140 Z" fill="#181818" />
+    
+    
+    <g stroke="#F2EDE1" stroke-width="2.2" stroke-linecap="round">
+      <line x1="145" y1="419" x2="155" y2="419" />
+      <line x1="162" y1="419" x2="172" y2="419" />
+      <line x1="179" y1="419" x2="189" y2="419" />
+      <line x1="196" y1="419" x2="206" y2="419" />
+      <line x1="213" y1="419" x2="223" y2="419" />
+      <line x1="230" y1="419" x2="240" y2="419" />
+      <line x1="247" y1="419" x2="257" y2="419" />
+      <line x1="264" y1="419" x2="274" y2="419" />
+      <line x1="281" y1="419" x2="291" y2="419" />
+      <line x1="298" y1="419" x2="308" y2="419" />
+      <line x1="315" y1="419" x2="325" y2="419" />
+      <line x1="332" y1="419" x2="342" y2="419" />
+      <line x1="349" y1="419" x2="359" y2="419" />
+      <line x1="366" y1="419" x2="376" y2="419" />
+    </g>
+
+    
+    <path d="M106,82 C90,82 82,90 82,106 
+             L82,386 C82,402 90,410 106,410 
+             L406,410 C422,410 430,402 430,386 
+             L430,106 C430,90 422,82 406,82 
+             Z" fill="#181818" />
+
+    
+    <path d="M100,92 H412 M112,97 H400 M128,102 H384" stroke="#F2EDE1" stroke-width="1.8" stroke-linecap="round" opacity="0.35" />
+    <path d="M96,93 L96,140 M416,93 L416,140" stroke="#F2EDE1" stroke-width="1.5" stroke-linecap="round" opacity="0.25" />
+
+    
+    <rect x="94" y="104" width="324" height="294" rx="22" ry="22" fill="#1C1C1C" stroke="#F2EDE1" stroke-width="3.5" />
+
+    
+    <path d="M106,120 H406 M106,382 H406" stroke="#121212" stroke-width="2" opacity="0.6" />
+    
+    <path d="M100,116 L112,116 M100,122 L108,122 M404,116 L412,116 M404,122 L412,122" stroke="#F2EDE1" stroke-width="1.5" opacity="0.4" />
+
+    
+    
+    <path d="M112,132 H126 M112,132 V146" stroke="#F2EDE1" stroke-width="3.2" stroke-linecap="square" />
+    
+    <path d="M400,132 H386 M400,132 V146" stroke="#F2EDE1" stroke-width="3.2" stroke-linecap="square" />
+    
+    <path d="M112,370 H126 M112,370 V356" stroke="#F2EDE1" stroke-width="3.2" stroke-linecap="square" />
+    
+    <path d="M400,370 H386 M400,370 V356" stroke="#F2EDE1" stroke-width="3.2" stroke-linecap="square" />
+
+    
+    <rect x="120" y="142" width="272" height="218" rx="18" ry="18" fill="#F2EDE1" stroke="#161616" stroke-width="5.5" />
+    <rect x="123" y="145" width="266" height="212" rx="15" ry="15" fill="#EBE4D5" stroke="#161616" stroke-width="1" />
+
+    
+    <rect x="124" y="146" width="264" height="210" rx="14" ry="14" fill="url(#screen-halftone)" />
+
+    
+    
+    <path d="M136,158 Q150,150 168,150" stroke="#1C1C1C" stroke-width="1.8" fill="none" opacity="0.3" />
+    <path d="M134,166 Q144,158 156,158" stroke="#1C1C1C" stroke-width="1.4" fill="none" opacity="0.25" />
+    <path d="M134,174 Q140,166 148,166" stroke="#1C1C1C" stroke-width="1.2" fill="none" opacity="0.2" />
+
+    
+    <path d="M136,344 Q148,350 164,350" stroke="#1C1C1C" stroke-width="1.4" fill="none" opacity="0.2" />
+
+    
+    
+    <path d="M178,190 
+             C182,189 187,192 191,195 
+             L249,246 
+             C254,250 254,254 249,258 
+             L191,309 
+             C187,312 182,315 178,314 
+             L176,285 
+             C176,283 178,280 181,277 
+             L224,252 
+             L181,227 
+             C178,224 176,221 176,219 
+             Z" fill="#1C1C1C" />
+
+    
+    <path d="M260,283 
+             C258,283 256,285 256,287 
+             L256,307 
+             C256,309 258,311 260,311 
+             L336,311 
+             C338,311 340,309 340,307 
+             L340,287 
+             C340,285 338,283 336,283 
+             Z" fill="#1C1C1C" />
+
+    
+    <circle cx="160" cy="180" r="1.2" fill="#1C1C1C" opacity="0.4" />
+    <circle cx="340" cy="170" r="1.0" fill="#1C1C1C" opacity="0.3" />
+    <circle cx="360" cy="240" r="1.4" fill="#1C1C1C" opacity="0.35" />
+    <circle cx="150" cy="290" r="1.2" fill="#1C1C1C" opacity="0.4" />
+    <circle cx="210" cy="330" r="1.1" fill="#1C1C1C" opacity="0.45" />
+  </g>
 </svg>
