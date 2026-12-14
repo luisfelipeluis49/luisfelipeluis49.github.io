@@ -18,7 +18,7 @@ export function ExperienceTimeline() {
         subtitle={copy.subtitle[locale]}
       />
 
-      <ol className="relative space-y-0 border-l border-[var(--rule)] pl-6 sm:pl-8">
+      <ol className="relative space-y-0 border-l border-[var(--rule)] pl-4 sm:pl-8">
         {experiences.map((exp, idx) => (
           <li
             key={exp.id}
@@ -27,7 +27,7 @@ export function ExperienceTimeline() {
             {/* Timeline marker */}
             <span
               aria-hidden="true"
-              className={`absolute -left-[29px] top-1.5 h-2.5 w-2.5 border border-[var(--rule-strong)] sm:-left-[37px] ${
+              className={`absolute -left-[21px] top-1.5 h-2.5 w-2.5 border border-[var(--rule-strong)] sm:-left-[37px] ${
                 idx === 0 ? "bg-[var(--accent)] border-[var(--accent)]" : "bg-[var(--bg)]"
               }`}
             />

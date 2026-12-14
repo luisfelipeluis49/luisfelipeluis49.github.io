@@ -53,7 +53,7 @@ export function Footer() {
               <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
             </a>
             <a
-              href={profile.links.cv}
+              href={profile.links.cv[locale]}
               download
               className="inline-flex items-center gap-1.5 border border-[var(--rule)] bg-[var(--bg)] px-3 py-1.5 font-mono text-xs text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--accent)]"
             >

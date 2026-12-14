@@ -25,7 +25,10 @@ export const profile = {
     mailto: "mailto:luisfelipeluis49@gmail.com",
     github: "https://github.com/luisfelipeluis49",
     linkedin: "https://www.linkedin.com/in/luis-santana-silva",
-    cv: "/LuisSilvaCV.pdf",
+    cv: {
+      en: "/LuisSilvaCV.pdf",
+      pt: "/LuisSilvaCVPTBR.pdf",
+    },
   },
   spokenLanguages: [
     {

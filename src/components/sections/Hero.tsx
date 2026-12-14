@@ -38,6 +38,12 @@ export function Hero() {
             <p>5+ YRS · REMOTE GLOBAL</p>
           </div>
         </div>
+
+        {/* Compact mobile ear-box strip */}
+        <div className="mt-3 flex items-center justify-between border-t border-[var(--rule)] pt-2 font-mono text-[10px] text-[var(--ink-muted)] md:hidden">
+          <span className="font-semibold text-[var(--ink)]">VOL. V · SÃO PAULO</span>
+          <span className="font-semibold text-[var(--accent)]">21M+ USERS SERVED</span>
+        </div>
       </div>
 
       {/* Dateline Strip */}
@@ -70,16 +76,16 @@ export function Hero() {
           <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-[var(--rule)] pt-6">
             <a
               href="#featured"
-              className="inline-flex items-center gap-2 border border-[var(--rule-strong)] bg-[var(--ink)] px-4 py-2.5 font-mono text-xs font-medium tracking-wide text-[var(--bg)] transition-opacity hover:opacity-90"
+              className="inline-flex w-full items-center justify-center gap-2 border border-[var(--rule-strong)] bg-[var(--ink)] px-4 py-2.5 font-mono text-xs font-medium tracking-wide text-[var(--bg)] transition-opacity hover:opacity-90 sm:w-auto"
             >
               <span>{uiCopy.hero.viewWork[locale]}</span>
               <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
 
             <a
-              href={profile.links.cv}
+              href={profile.links.cv[locale]}
               download
-              className="inline-flex items-center gap-2 border border-[var(--rule-strong)] bg-[var(--surface)] px-4 py-2.5 font-mono text-xs font-medium tracking-wide text-[var(--ink)] transition-colors hover:bg-[var(--subtle)]"
+              className="inline-flex w-full items-center justify-center gap-2 border border-[var(--rule-strong)] bg-[var(--surface)] px-4 py-2.5 font-mono text-xs font-medium tracking-wide text-[var(--ink)] transition-colors hover:bg-[var(--subtle)] sm:w-auto"
             >
               <FileText className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{uiCopy.hero.downloadCv[locale]}</span>

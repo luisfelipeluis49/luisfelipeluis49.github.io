@@ -101,7 +101,7 @@ export function ProjectArchive() {
                 </h3>
               </div>
 
-              <div className="mt-2 flex flex-wrap gap-1.5 pl-7">
+              <div className="mt-2 flex flex-wrap gap-1.5 pl-0 sm:pl-7">
                 <CategoryBadge
                   label={project.categoryLabel[locale]}
                   tone={project.badgeTone}
@@ -110,7 +110,7 @@ export function ProjectArchive() {
               </div>
 
               {project.repositoryNote ? (
-                <p className="mt-2 flex items-center gap-1.5 pl-7 font-mono text-[11px] text-[var(--accent)]">
+                <p className="mt-2 flex items-center gap-1.5 pl-0 font-mono text-[11px] text-[var(--accent)] sm:pl-7">
                   <FolderGit2 className="h-3 w-3 shrink-0" aria-hidden="true" />
                   <span>{project.repositoryNote[locale]}</span>
                 </p>

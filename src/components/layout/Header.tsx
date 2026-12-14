@@ -96,12 +96,12 @@ export function Header() {
         aria-label="Mobile section navigation"
         className="border-t border-[var(--rule)] bg-[var(--bg)] lg:hidden"
       >
-        <div className="mx-auto flex max-w-5xl items-center gap-4 overflow-x-auto px-4 py-2 font-mono text-[11px] sm:px-8">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-2 font-mono text-[11px] sm:justify-start sm:gap-x-5 sm:px-8">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="shrink-0 whitespace-nowrap text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+              className="whitespace-nowrap text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
             >
               <span className="mr-1 text-[var(--accent)]">{item.code}</span>
               {item.label}
