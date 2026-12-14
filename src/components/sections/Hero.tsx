@@ -24,10 +24,10 @@ export function Hero() {
 
           {/* Center Masthead */}
           <div className="text-center md:col-span-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--ink-muted)]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--ink-muted)]">
               {uiCopy.hero.kicker[locale]}
             </p>
-            <p className="mt-1 font-serif text-4xl font-semibold uppercase tracking-tight text-[var(--ink)] sm:text-5xl md:text-6xl">
+            <p className="mt-2.5 font-serif text-3xl font-semibold uppercase leading-tight tracking-tight text-[var(--ink)] sm:text-4xl md:text-[2.75rem]">
               {profile.name}
             </p>
           </div>
@@ -154,26 +154,24 @@ export function Hero() {
           <span>┌─ {uiCopy.hero.impactHeading[locale]}</span>
           <span className="hidden sm:inline">[4 VERIFIED METRICS]</span>
         </div>
-        <div className="grid divide-y divide-[var(--rule)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-          {profile.impactMetrics.map((metric, idx) => (
+        <div className="grid grid-cols-1 gap-px bg-[var(--rule)] sm:grid-cols-2 lg:grid-cols-4">
+          {profile.impactMetrics.map((metric) => (
             <div
               key={metric.id}
-              className={`p-4 sm:p-5 ${idx >= 2 ? "sm:border-t sm:border-[var(--rule)] lg:border-t-0" : ""} ${
-                idx % 2 === 1 ? "sm:border-l sm:border-[var(--rule)] lg:border-l-0" : ""
-              }`}
+              className="flex h-full flex-col bg-[var(--surface)] p-4 sm:p-5"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+              <div className="flex min-h-[2rem] items-baseline justify-between gap-2">
                 <span className="whitespace-nowrap font-mono text-xl font-semibold tracking-tight text-[var(--ink)]">
                   {metric.value}
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--accent)]">
+                <span className="shrink-0 text-right font-mono text-[10px] uppercase tracking-wider text-[var(--accent)]">
                   {metric.source}
                 </span>
               </div>
-              <p className="mt-1 font-mono text-xs font-medium text-[var(--ink)]">
+              <p className="mt-1.5 min-h-[1.25rem] font-mono text-xs font-medium text-[var(--ink)]">
                 {metric.label[locale]}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+              <p className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
                 {metric.detail[locale]}
               </p>
             </div>
