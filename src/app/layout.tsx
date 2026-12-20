@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = "https://portfolio-three-taupe-87.vercel.app";
+const siteUrl = "https://luis-silva.me";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

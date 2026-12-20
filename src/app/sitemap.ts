@@ -3,7 +3,7 @@ import { featuredProjects } from "@/data/projects";
 
 export const dynamic = "force-static";
 
-const BASE_URL = "https://portfolio-three-taupe-87.vercel.app";
+const BASE_URL = "https://luis-silva.me";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [

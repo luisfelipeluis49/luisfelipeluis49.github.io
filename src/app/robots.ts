@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://portfolio-three-taupe-87.vercel.app/sitemap.xml",
+    sitemap: "https://luis-silva.me/sitemap.xml",
   };
 }
